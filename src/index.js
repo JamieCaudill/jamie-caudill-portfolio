@@ -5,6 +5,7 @@ import './index.scss';
 import App from './App';
 import Stays from './components/Stays/Stays';
 import SponsorshipPitch from './components/SponsorshipPitch/SponsorshipPitch';
+import BackThisPitch from './components/BackThisPitch/BackThisPitch';
 import SurfriderPitch from './components/SurfriderPitch/SurfriderPitch';
 import OuterknownPitch from './components/OuterknownPitch/OuterknownPitch';
 import PatagoniaPitch from './components/PatagoniaPitch/PatagoniaPitch';
@@ -20,6 +21,7 @@ root.render(
         <Route path="/" element={<App />} />
         <Route path="/stays" element={<Stays />} />
         <Route path="/sponsorship" element={<SponsorshipPitch />} />
+        <Route path="/thedefenders" element={<BackThisPitch />} />
         <Route path="/sponsorship/surfrider-foundation" element={<SurfriderPitch />} />
         <Route path="/sponsorship/outerknown" element={<OuterknownPitch />} />
         <Route path="/sponsorship/patagonia" element={<PatagoniaPitch />} />
