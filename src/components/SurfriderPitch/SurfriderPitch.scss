@@ -50,25 +50,20 @@ html {
   text-align: center;
 }
 
-.surfrider-pitch__adventure,
-.surfrider-pitch__cta,
-.surfrider-pitch__tone {
+/* Background/text theme is assigned per-section via these modifiers (not tied to */
+/* a section's own name) so the light/dark rhythm can be reordered independently */
+/* of which named section — mission, tone, history, etc. — ends up where. */
+.surfrider-pitch__section--light {
   background-color: $white;
   color: $charcoal;
 }
 
-.surfrider-pitch__about,
-.surfrider-pitch__audience,
-.surfrider-pitch__numbers,
-.surfrider-pitch__partnership {
+.surfrider-pitch__section--dark {
   background-color: $charcoal;
   color: $white;
 }
 
-.surfrider-pitch__about .surfrider-pitch__kicker,
-.surfrider-pitch__audience .surfrider-pitch__kicker,
-.surfrider-pitch__numbers .surfrider-pitch__kicker,
-.surfrider-pitch__partnership .surfrider-pitch__kicker {
+.surfrider-pitch__section--dark .surfrider-pitch__kicker {
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -121,7 +116,7 @@ html {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   color: $blue;
   border-top: 1px solid rgba($white, 0.5);
   border-bottom: 1px solid rgba($white, 0.5);
@@ -226,9 +221,14 @@ html {
   color: $white;
 }
 
-.surfrider-pitch__tone-tiles .swiper-button-next,
-.surfrider-pitch__tone-tiles .swiper-button-prev {
+.surfrider-pitch__section--light .surfrider-pitch__tone-tiles .swiper-button-next,
+.surfrider-pitch__section--light .surfrider-pitch__tone-tiles .swiper-button-prev {
   color: $charcoal;
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__tone-tiles .swiper-button-next,
+.surfrider-pitch__section--dark .surfrider-pitch__tone-tiles .swiper-button-prev {
+  color: $white;
 }
 
 .surfrider-pitch__pillar {
@@ -282,8 +282,16 @@ html {
   width: 64px;
   height: 64px;
   border-radius: 50%;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__tone-swatch-color {
   border: 1px solid rgba(37, 39, 43, 0.15);
   box-shadow: 0 6px 16px rgba(37, 39, 43, 0.15);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__tone-swatch-color {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .surfrider-pitch__tone-swatch-label {
@@ -292,7 +300,14 @@ html {
   font-size: .7rem;
   letter-spacing: .08em;
   text-transform: uppercase;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__tone-swatch-label {
   color: rgba($charcoal, 0.65);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__tone-swatch-label {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .surfrider-pitch__tone-tile {
@@ -339,7 +354,6 @@ html {
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  border: 2px dashed rgba(255, 255, 255, 0.5);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -349,12 +363,27 @@ html {
   box-sizing: border-box;
 }
 
+.surfrider-pitch__section--light .surfrider-pitch__audience-stat {
+  border: 2px dashed rgba($charcoal, 0.3);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__audience-stat {
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+}
+
 .surfrider-pitch__audience-stat-value {
   font-family: 'Anton', 'Inter', sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   font-size: 1.3rem;
   line-height: 1.1;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__audience-stat-value {
+  color: $charcoal;
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__audience-stat-value {
   color: $blue;
 }
 
@@ -364,21 +393,69 @@ html {
   font-size: .7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__audience-stat-label {
+  color: rgba($charcoal, 0.65);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__audience-stat-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.surfrider-pitch__audience-proof-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1100px;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.surfrider-pitch__audience-proof-col {
+  flex: 1;
+  min-width: 260px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
+
+.surfrider-pitch__audience-proof-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__audience-proof-title {
+  color: rgba($charcoal, 0.65);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__audience-proof-title {
   color: rgba(255, 255, 255, 0.75);
 }
 
 .surfrider-pitch__audience-proof {
-  max-width: 420px;
   width: 100%;
   background-color: #fff;
   border-radius: 4px;
-  overflow: hidden;
+  padding: 10px 10px 16px;
+  box-sizing: border-box;
   box-shadow: 0 10px 24px rgba(37, 39, 43, 0.25);
 
   img {
     width: 100%;
     display: block;
+    border-radius: 2px;
   }
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__audience-proof {
+  border: 1px solid rgba($charcoal, 0.08);
 }
 
 /* ---------- The Mission ---------- */
@@ -520,6 +597,13 @@ html {
   font-family: 'Inter', sans-serif;
   font-size: 1.1rem;
   line-height: 1.5;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__partnership-text {
+  color: rgba($charcoal, 0.75);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__partnership-text {
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -537,14 +621,28 @@ html {
     font-family: 'Inter', sans-serif;
     font-size: 1rem;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.9);
 
     &::before {
       content: "—";
       position: absolute;
       left: 0;
-      color: $blue;
     }
+  }
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__partnership-history li {
+  color: rgba($charcoal, 0.75);
+
+  &::before {
+    color: $charcoal;
+  }
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__partnership-history li {
+  color: rgba(255, 255, 255, 0.9);
+
+  &::before {
+    color: $blue;
   }
 }
 
@@ -556,10 +654,18 @@ html {
   width: 100%;
   margin: 0 0 3.5rem;
   padding: 1.5rem;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 4px;
   box-sizing: border-box;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__case-study {
+  background-color: rgba($charcoal, 0.04);
+  border: 1px solid rgba($charcoal, 0.12);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__case-study {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .surfrider-pitch__case-study-image {
@@ -591,6 +697,13 @@ html {
   font-size: .7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__case-study-label {
+  color: rgba($charcoal, 0.65);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__case-study-label {
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -601,6 +714,13 @@ html {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   font-size: 1.4rem;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__case-study-title {
+  color: $charcoal;
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__case-study-title {
   color: $white;
 }
 
@@ -609,6 +729,13 @@ html {
   font-family: 'Inter', sans-serif;
   font-style: italic;
   font-size: 1rem;
+}
+
+.surfrider-pitch__section--light .surfrider-pitch__case-study-stat {
+  color: rgba($charcoal, 0.65);
+}
+
+.surfrider-pitch__section--dark .surfrider-pitch__case-study-stat {
   color: rgba(255, 255, 255, 0.9);
 }
 

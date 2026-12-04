@@ -35,7 +35,6 @@ const pastCollabs = [
       {
         src: require('../../images/SF-Horizontal-Logo_RGB_Black_crop_small.webp'),
         alt: "Surfrider Foundation",
-        invert: true,
       },
     ],
   },
@@ -52,11 +51,15 @@ const pillars = [
 const tones = [
   { label: "Slow Mornings", image: require('../../images/australia-trip/journaling.jpg') },
   { label: "Surf", image: require('../../images/australia-trip/surf-carve.jpg') },
+  { label: "Nature", image: require('../../images/DSC_0275.jpg') },
   { label: "Camp Life", image: require('../../images/australia-trip/campsite-setup.jpg') },
-  { label: "Philosophizing", image: require('../../images/australia-trip/portrait-coffee.jpg') },
   { label: "Mindfulness", image: require('../../images/australia-trip/meditation.jpg') },
-  { label: "On the Road", image: require('../../images/australia-trip/trailer-truck-forest.jpg') },
-  { label: "Sustainability", image: require('../../images/IMG_9538.JPG') },
+]
+
+const insightPeriods = [
+  { label: "30 Days", image: require('../../images/instagram-insights-30.png') },
+  { label: "60 Days", image: require('../../images/instagram-insights-60.jpg') },
+  { label: "90 Days", image: require('../../images/instagram-insights-90.jpg') },
 ]
 
 const palette = [
@@ -75,11 +78,11 @@ const asks = [
   },
   {
     title: "Financial Support",
-    description: "This is a passion project, not a payday — any contribution goes straight toward trip costs, not profit.",
+    description: "This is a passion project, not a payday — any contribution goes straight toward trip costs like visas, airfare, and gas, not profit.",
   },
   {
     title: "Contacts",
-    description: "Introductions to people within the communities — local wilderness defenders who'd make strong subjects for the series.",
+    description: "Introductions to people within the communities — local wilderness defenders who'd make strong subjects for the film.",
   },
 ]
 
@@ -132,50 +135,46 @@ const SurfriderPitch = () => {
         <div className="surfrider-pitch__hero-content">
           <p className="surfrider-pitch__hero-kicker">{pitch.brand} × Jamie Caudill</p>
           <p className="surfrider-pitch__hero-project">The Defenders</p>
-          <h1 className="surfrider-pitch__hero-title">Be There When Grassroots Conservation Becomes the Story</h1>
+          <h1 className="surfrider-pitch__hero-title">Connecting the Places We Play with the People Who Protect Them</h1>
           <p className="surfrider-pitch__hero-subtitle">
-            Flying into Brisbane and working down the Australian coast by van, {pitch.dates} — let's tell the story of the people fighting for our ocean.
+            Landing in Auckland and working down the West Coast of New Zealand's North Island by van, {pitch.dates} — let's tell the story of the people fighting for our wilderness.
           </p>
         </div>
       </div>
 
-      <div className="surfrider-pitch__section surfrider-pitch__about">
-        <div className="surfrider-pitch__about-container">
-          <div className="surfrider-pitch__animate surfrider-pitch__about-photo">
-            <img src={require('../../images/australia-trip/paddle-out-smile.jpg')} alt="Jamie Caudill" />
+      <div className="surfrider-pitch__section surfrider-pitch__adventure surfrider-pitch__section--light">
+        <div className="surfrider-pitch__adventure-container">
+          <div className="surfrider-pitch__adventure-text">
+            <p className="surfrider-pitch__kicker">The Mission</p>
+            <h2 className="surfrider-pitch__title">{pitch.destination}</h2>
+            <p className="surfrider-pitch__adventure-subtitle">{pitch.dates} — {pitch.storyAngle}</p>
+            {pitch.story.map((paragraph, index) => {
+              const marker = '"Maroon Belles"';
+              const markerIndex = paragraph.indexOf(marker);
+              if (markerIndex === -1) {
+                return <p className="surfrider-pitch__adventure-description" key={index}>{paragraph}</p>;
+              }
+              return (
+                <p className="surfrider-pitch__adventure-description" key={index}>
+                  {paragraph.slice(0, markerIndex)}
+                  <a href={pitch.maroonBellesSourceUrl} target="_blank" rel="noreferrer">{marker}</a>
+                  {paragraph.slice(markerIndex + marker.length)}
+                </p>
+              );
+            })}
+            <ul className="surfrider-pitch__adventure-list">
+              {pitch.contentFormats.map((format) => (
+                <li key={format}>{format}</li>
+              ))}
+            </ul>
           </div>
-          <div className="surfrider-pitch__about-text">
-            <p className="surfrider-pitch__kicker">Creator</p>
-            <h2 className="surfrider-pitch__title">That's Me</h2>
-            <p className="surfrider-pitch__about-bio">{aboutMe}</p>
+          <div className="surfrider-pitch__animate surfrider-pitch__adventure-image">
+            <img src={require('../../images/IMG_9539.JPG')} alt="Surfer in the lineup" />
           </div>
         </div>
-
-        <Swiper
-          className="surfrider-pitch__pillars"
-          modules={[Autoplay, Navigation]}
-          spaceBetween={24}
-          slidesPerView={4}
-          loop={true}
-          navigation={true}
-          autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          breakpoints={{
-            0: { slidesPerView: 2 },
-            640: { slidesPerView: 3 },
-            900: { slidesPerView: 4 },
-          }}
-        >
-          {pillars.map((pillar) => (
-            <SwiperSlide className="surfrider-pitch__pillar" key={pillar.label}>
-              <img src={pillar.image} alt={pillar.label} />
-              <span className="surfrider-pitch__pillar-label">{pillar.label}</span>
-            </SwiperSlide>
-          ))}
-        </Swiper>
       </div>
 
-      <div className="surfrider-pitch__section surfrider-pitch__tone">
-        <p className="surfrider-pitch__kicker">Surfrider Palette</p>
+      <div className="surfrider-pitch__section surfrider-pitch__tone surfrider-pitch__section--dark">
         <h2 className="surfrider-pitch__title">Color Palette &amp; Tone</h2>
 
         <div className="surfrider-pitch__tone-swatches">
@@ -210,63 +209,7 @@ const SurfriderPitch = () => {
         </Swiper>
       </div>
 
-      <div className="surfrider-pitch__section surfrider-pitch__audience">
-        <p className="surfrider-pitch__kicker">Audience</p>
-        <h2 className="surfrider-pitch__title">Who's Watching</h2>
-
-        <div className="surfrider-pitch__audience-stats">
-          <div className="surfrider-pitch__animate surfrider-pitch__audience-stat">
-            <span className="surfrider-pitch__audience-stat-value">{pitch.audience.followers}</span>
-            <span className="surfrider-pitch__audience-stat-label">Followers</span>
-          </div>
-          <div className="surfrider-pitch__animate surfrider-pitch__audience-stat">
-            <span className="surfrider-pitch__audience-stat-value">{pitch.audience.platform}</span>
-            <span className="surfrider-pitch__audience-stat-label">Primary Platform</span>
-          </div>
-          <div className="surfrider-pitch__animate surfrider-pitch__audience-stat">
-            <span className="surfrider-pitch__audience-stat-value">{pitch.audience.reach}</span>
-            <span className="surfrider-pitch__audience-stat-label">Reach</span>
-          </div>
-        </div>
-
-        <div className="surfrider-pitch__animate surfrider-pitch__audience-proof">
-          <img src={require('../../images/instagram-insights.png')} alt="Instagram insights for @jam.caudill, Sep 27 - Oct 27, 2026" />
-        </div>
-      </div>
-
-      <div className="surfrider-pitch__section surfrider-pitch__adventure">
-        <div className="surfrider-pitch__adventure-container">
-          <div className="surfrider-pitch__adventure-text">
-            <p className="surfrider-pitch__kicker">The Mission</p>
-            <h2 className="surfrider-pitch__title">{pitch.destination}</h2>
-            <p className="surfrider-pitch__adventure-subtitle">{pitch.dates} — {pitch.storyAngle}</p>
-            {pitch.story.map((paragraph, index) => {
-              const marker = '"Maroon Belles"';
-              const markerIndex = paragraph.indexOf(marker);
-              if (markerIndex === -1) {
-                return <p className="surfrider-pitch__adventure-description" key={index}>{paragraph}</p>;
-              }
-              return (
-                <p className="surfrider-pitch__adventure-description" key={index}>
-                  {paragraph.slice(0, markerIndex)}
-                  <a href={pitch.maroonBellesSourceUrl} target="_blank" rel="noreferrer">{marker}</a>
-                  {paragraph.slice(markerIndex + marker.length)}
-                </p>
-              );
-            })}
-            <ul className="surfrider-pitch__adventure-list">
-              {pitch.contentFormats.map((format) => (
-                <li key={format}>{format}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="surfrider-pitch__animate surfrider-pitch__adventure-image">
-            <img src={require('../../images/IMG_9539.JPG')} alt="Surfers in the lineup, Nicaragua" />
-          </div>
-        </div>
-      </div>
-
-      <div className="surfrider-pitch__section surfrider-pitch__partnership">
+      <div className="surfrider-pitch__section surfrider-pitch__partnership surfrider-pitch__section--light">
         <p className="surfrider-pitch__kicker">Our History</p>
         <h2 className="surfrider-pitch__title">Let's Build On What We Started</h2>
         <p className="surfrider-pitch__partnership-text">
@@ -308,7 +251,6 @@ const SurfriderPitch = () => {
                 {collab.logos?.map((logo) => (
                   <img
                     key={logo.alt}
-                    className={logo.invert ? "is-inverted" : ""}
                     src={logo.src}
                     alt={logo.alt}
                   />
@@ -317,7 +259,75 @@ const SurfriderPitch = () => {
             </div>
           </div>
         ))}
+      </div>
 
+      <div className="surfrider-pitch__section surfrider-pitch__about surfrider-pitch__section--dark">
+        <div className="surfrider-pitch__about-container">
+          <div className="surfrider-pitch__animate surfrider-pitch__about-photo">
+            <img src={require('../../images/australia-trip/paddle-out-smile.jpg')} alt="Jamie Caudill" />
+          </div>
+          <div className="surfrider-pitch__about-text">
+            <p className="surfrider-pitch__kicker">Creator</p>
+            <h2 className="surfrider-pitch__title">That's Me</h2>
+            <p className="surfrider-pitch__about-bio">{aboutMe}</p>
+          </div>
+        </div>
+
+        <Swiper
+          className="surfrider-pitch__pillars"
+          modules={[Autoplay, Navigation]}
+          spaceBetween={24}
+          slidesPerView={4}
+          loop={true}
+          navigation={true}
+          autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          breakpoints={{
+            0: { slidesPerView: 2 },
+            640: { slidesPerView: 3 },
+            900: { slidesPerView: 4 },
+          }}
+        >
+          {pillars.map((pillar) => (
+            <SwiperSlide className="surfrider-pitch__pillar" key={pillar.label}>
+              <img src={pillar.image} alt={pillar.label} />
+              <span className="surfrider-pitch__pillar-label">{pillar.label}</span>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+
+      <div className="surfrider-pitch__section surfrider-pitch__audience surfrider-pitch__section--light">
+        <p className="surfrider-pitch__kicker">Audience</p>
+        <h2 className="surfrider-pitch__title">Who's Watching</h2>
+
+        <div className="surfrider-pitch__audience-stats">
+          <div className="surfrider-pitch__animate surfrider-pitch__audience-stat">
+            <span className="surfrider-pitch__audience-stat-value">{pitch.audience.followers}</span>
+            <span className="surfrider-pitch__audience-stat-label">Followers</span>
+          </div>
+          <div className="surfrider-pitch__animate surfrider-pitch__audience-stat">
+            <span className="surfrider-pitch__audience-stat-value">{pitch.audience.platform}</span>
+            <span className="surfrider-pitch__audience-stat-label">Primary Platform</span>
+          </div>
+          <div className="surfrider-pitch__animate surfrider-pitch__audience-stat">
+            <span className="surfrider-pitch__audience-stat-value">{pitch.audience.reach}</span>
+            <span className="surfrider-pitch__audience-stat-label">Reach</span>
+          </div>
+        </div>
+
+        <div className="surfrider-pitch__audience-proof-row">
+          {insightPeriods.map((period) => (
+            <div className="surfrider-pitch__animate surfrider-pitch__audience-proof-col" key={period.label}>
+              <span className="surfrider-pitch__audience-proof-title">{period.label}</span>
+              <div className="surfrider-pitch__audience-proof">
+                <img src={period.image} alt={`Instagram insights for @jam.caudill — ${period.label}`} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="surfrider-pitch__section surfrider-pitch__partnership surfrider-pitch__section--dark">
         <div className="surfrider-pitch__animate surfrider-pitch__partnership-partners">
           <span className="surfrider-pitch__partnership-partners-label">Past &amp; Current Collaborations</span>
           <div className="surfrider-pitch__partnership-partners-logos">
@@ -328,9 +338,6 @@ const SurfriderPitch = () => {
         </div>
 
         <p className="surfrider-pitch__kicker">The Ask</p>
-        <p className="surfrider-pitch__partnership-text">
-          I need sponsors to help fund the trip with gear and/or money.
-        </p>
 
         <div className="surfrider-pitch__partnership-asks">
           {asks.map((item) => (
@@ -342,11 +349,11 @@ const SurfriderPitch = () => {
         </div>
       </div>
 
-      <div className="surfrider-pitch__section surfrider-pitch__cta">
+      <div className="surfrider-pitch__section surfrider-pitch__cta surfrider-pitch__section--light">
         <div className="surfrider-pitch__animate surfrider-pitch__cta-content">
           <p className="surfrider-pitch__kicker">Let's Go</p>
-          <h2 className="surfrider-pitch__title">Let's Protect the Coast Together</h2>
-          <p className="surfrider-pitch__cta-subtext">Ready to put Surfrider at the heart of this story?</p>
+          <h2 className="surfrider-pitch__title">Let's Tell This Story Together</h2>
+          <p className="surfrider-pitch__cta-subtext">Ready to put Surfrider at the heart of this project?</p>
           <div className="surfrider-pitch__cta-links">
             <a className="surfrider-pitch__cta-link" href="mailto:j.caudill7177@gmail.com">Email</a>
             <a className="surfrider-pitch__cta-link" href="https://www.instagram.com/jam.caudill/" target="_blank" rel="noreferrer">Instagram</a>

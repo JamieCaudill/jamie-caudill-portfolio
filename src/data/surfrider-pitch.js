@@ -1,21 +1,23 @@
 const surfriderPitch = {
   brand: "Surfrider Foundation",
-  destination: "Australia",
-  dates: "December 2026",
-  storyAngle: "A van trip from Brisbane down the coast — surfing, volunteering, and documenting the grassroots nonprofits fighting for the ocean",
+  destination: "New Zealand",
+  dates: "February 2027 | 8–12 weeks",
+  storyAngle: "Connecting the places we play with the people who protect them — exploring how our love of the outdoors can inspire us to defend the wild places that make it all possible.",
   maroonBellesSourceUrl: "https://www.aspenpublicradio.org/2014-07-17/50-years-of-wilderness-the-maroon-belles",
   story: [
-    "The sustainability conversation is dominated by what's going wrong. I want to flip that — flying into Brisbane and working my way down the coast by van, camping and surfing along the way, connecting with grassroots ocean conservation nonprofits, interviewing the people involved, and filming the surfing, diving, and work it takes to give the ocean a voice. Rather than one feature-length film, I'm structuring it as a series — three to four episodes, each centered on a different nonprofit — and tying them together into a single throughline by the end. Told through the lens of surfing and waterpeople.",
-    "My grandmother was one of the \"Maroon Belles\" — three women who fought to expand the Maroon Bells–Snowmass Wilderness Area in Aspen, Colorado, and won. A few years ago a friend asked me what I'd do if I didn't have to work for a living, and the answer was immediate: fight to give the wilderness a voice. This year I left my job, invested in film equipment, and started making that real — I'm in Indonesia right now, heading to Australia next and then New Zealand, where I'll run the same nonprofit-episode format for another leg of the series.",
+    "Beginning in Auckland, I'll travel by van down the West Coast of New Zealand's North Island, surfing, hiking, climbing, and playing outside while connecting with and volunteering for grassroots nonprofits fighting to protect the wilderness. I'll interview the people involved and film the surf, the nature, and the quiet work it takes to give those places a voice.",
+    "The visual approach will be quiet and meditative: slow-motion surf and nature footage paired with honest, sit-down interviews with the people on the front lines of conservation.",
+    "My grandmother was one of the \"Maroon Belles\" — three women who fought to expand the Maroon Bells–Snowmass Wilderness Area in Aspen, Colorado, and won. A few years ago, a friend asked me what I'd do if I didn't have to work for a living, and the answer was immediate: fight to give the wilderness a voice. This year, I left my job, invested in film equipment, and started making that real.",
+    "The vision is bigger than one coastline: using outdoor recreation — surfing, diving, sailing, climbing, skiing — to highlight the people who fight to give wild places a voice, and the reasons they're doing it. Not another depressing conservation story, but one that leaves someone watching thinking: There are people out there doing it. I want to get involved. I want to do my part.",
   ],
   heroImage: require('../images/IMG_9535.JPG'),
   audience: {
-    followers: "21K",
+    followers: "26K",
     platform: "Instagram",
-    reach: "114K/mo",
+    reach: "75K/mo",
   },
   contentFormats: [
-    "A documentary series — 3 to 4 episodes, each centered on a different grassroots nonprofit protecting the ocean, tied together into one throughline by the end",
+    "A feature-length documentary — one film centered on the individuals fighting to protect the wilderness",
     "Instagram — short-form content posted the entire trip, in real time",
   ],
 }
