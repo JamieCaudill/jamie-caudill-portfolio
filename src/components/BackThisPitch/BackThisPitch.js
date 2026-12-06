@@ -7,7 +7,7 @@
 import './BackThisPitch.scss';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -17,13 +17,8 @@ import aboutMe from '../../data/about-me';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const pillars = [
-  { label: "Photographer", image: require('../../images/australia-trip/camera-in-hand.jpg') },
-  { label: "Filmmaker", image: require('../../images/australia-trip/wave-crash-silhouette.jpg') },
-  { label: "Adventurer", image: require('../../images/australia-trip/rock-climbing.jpg') },
-  { label: "Outdoor Professional", image: require('../../images/australia-trip/powder-skiing.jpg') },
-  { label: "Writer", image: require('../../images/australia-trip/writer-laptop.jpg') },
-]
+const maroonBellesMarker = "Maroon Belles";
+const maroonBellesIndex = pitch.grandmother.indexOf(maroonBellesMarker);
 
 const tones = [
   { label: "Slow Mornings", image: require('../../images/australia-trip/journaling.jpg') },
@@ -42,6 +37,14 @@ const palette = [
   { label: "Coral", hex: "#CB603E" },
 ]
 
+const partnershipPhotos = [
+  { image: require('../../images/surfrider-photoshoot/DSC09118.jpg'), alt: "Surfrider Foundation photoshoot" },
+  { image: require('../../images/surfrider-photoshoot/DSC09145.jpg'), alt: "Surfrider Foundation photoshoot" },
+  { image: require('../../images/IMG_9538.JPG'), alt: "Surfers watching the sunset in the lineup" },
+  { image: require('../../images/b6163236-e21e-4f98-bcfd-e9ad699cdd5d.JPG'), alt: "Surfrider Foundation photoshoot" },
+  { image: require('../../images/DSC08821.jpg'), alt: "Surfrider Foundation photoshoot" },
+]
+
 const fundingCategories = [
   {
     title: "Travel & Logistics",
@@ -58,6 +61,7 @@ const fundingCategories = [
 ]
 
 const BackThisPitch = () => {
+  const [isMuted, setIsMuted] = useState(true);
 
   useLayoutEffect(() => {
     gsap.fromTo(".backthis-pitch__hero-content", {
@@ -96,13 +100,21 @@ const BackThisPitch = () => {
   return (
     <main className="backthis-pitch">
       <div className="backthis-pitch__hero" style={{ backgroundImage: `url(${pitch.heroImage})` }}>
+        <video
+          className="backthis-pitch__hero-video"
+          src="/videos/120626-highlight-2.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
         <div className="backthis-pitch__hero-overlay" />
         <div className="backthis-pitch__hero-content">
           <p className="backthis-pitch__hero-kicker">A Documentary In The Making</p>
           <p className="backthis-pitch__hero-project">{pitch.projectName}</p>
           <h1 className="backthis-pitch__hero-title">Connecting the Places We Play with the People Who Protect Them</h1>
           <p className="backthis-pitch__hero-subtitle">
-            Landing in Auckland and working down the West Coast of New Zealand's North Island by van, {pitch.dates} — help me tell the story of the people fighting for our wilderness.
+            Landing in Auckland and traveling by van the length of New Zealand, from the West Coast of the North Island through the South Island, {pitch.dates} — help me tell the story of the people fighting for our wilderness.
           </p>
         </div>
       </div>
@@ -110,37 +122,43 @@ const BackThisPitch = () => {
       <div className="backthis-pitch__section backthis-pitch__adventure backthis-pitch__section--light">
         <div className="backthis-pitch__adventure-container">
           <div className="backthis-pitch__adventure-text">
-            <p className="backthis-pitch__kicker">The Mission</p>
-            <h2 className="backthis-pitch__title">{pitch.destination}</h2>
-            <p className="backthis-pitch__adventure-subtitle">{pitch.dates} — {pitch.storyAngle}</p>
-            {pitch.story.map((paragraph, index) => {
-              const marker = '"Maroon Belles"';
-              const markerIndex = paragraph.indexOf(marker);
-              if (markerIndex === -1) {
-                return <p className="backthis-pitch__adventure-description" key={index}>{paragraph}</p>;
-              }
-              return (
-                <p className="backthis-pitch__adventure-description" key={index}>
-                  {paragraph.slice(0, markerIndex)}
-                  <a href={pitch.maroonBellesSourceUrl} target="_blank" rel="noreferrer">{marker}</a>
-                  {paragraph.slice(markerIndex + marker.length)}
-                </p>
-              );
-            })}
-            <ul className="backthis-pitch__adventure-list">
-              {pitch.contentFormats.map((format) => (
-                <li key={format}>{format}</li>
-              ))}
-            </ul>
+            <div className="backthis-pitch__adventure-subsection">
+              <p className="backthis-pitch__kicker">The Location</p>
+              <p className="backthis-pitch__title backthis-pitch__mission-subtext">{pitch.mission.location.subtext}</p>
+              <p className="backthis-pitch__adventure-description">{pitch.mission.location.body}</p>
+            </div>
+
+            <div className="backthis-pitch__adventure-subsection">
+              <p className="backthis-pitch__kicker">The Vision</p>
+              <p className="backthis-pitch__title backthis-pitch__mission-subtext">{pitch.mission.vision.subtext}</p>
+              <p className="backthis-pitch__adventure-description">{pitch.mission.vision.body}</p>
+            </div>
+
+            <div className="backthis-pitch__adventure-subsection">
+              <p className="backthis-pitch__kicker">The Goal</p>
+              <p className="backthis-pitch__title backthis-pitch__mission-subtext">{pitch.mission.motivation.subtext}</p>
+              <p className="backthis-pitch__adventure-description">{pitch.mission.motivation.body}</p>
+            </div>
           </div>
           <div className="backthis-pitch__animate backthis-pitch__adventure-image">
-            <img src={require('../../images/IMG_9539.JPG')} alt="Surfer in the lineup" />
+            <video
+              src="/videos/new-zealand-road-trip-1080x1920-24fps-classic-outdoor-wyWjpO2.mp4"
+              poster={require('../../images/IMG_9539.JPG')}
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
           </div>
         </div>
       </div>
 
       <div className="backthis-pitch__section backthis-pitch__tone backthis-pitch__section--dark">
         <h2 className="backthis-pitch__title">Color Palette &amp; Tone</h2>
+
+        <div className="backthis-pitch__animate backthis-pitch__tone-intro">
+          <p className="backthis-pitch__tone-intro-text">{pitch.tone.visualApproach}</p>
+        </div>
 
         <div className="backthis-pitch__tone-swatches">
           {palette.map((color) => (
@@ -190,42 +208,60 @@ const BackThisPitch = () => {
             <img src={require('../../images/SF-Horizontal-Logo_RGB_Black_crop_small.webp')} alt="Surfrider Foundation" />
             <img src={require('../../images/DSCC_20_logo_blue_SocMedia_website_circle-1.svg').default} alt="Deep Sea Conserve" />
           </div>
+          <Swiper
+            className="backthis-pitch__partnership-photos"
+            modules={[Autoplay, Navigation]}
+            spaceBetween={24}
+            slidesPerView={4}
+            loop={true}
+            navigation={true}
+            autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
+            breakpoints={{
+              0: { slidesPerView: 2 },
+              640: { slidesPerView: 3 },
+              900: { slidesPerView: 4 },
+            }}
+          >
+            {partnershipPhotos.map((photo, index) => (
+              <SwiperSlide className="backthis-pitch__partnership-photo" key={index}>
+                <img src={photo.image} alt={photo.alt} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
 
       <div className="backthis-pitch__section backthis-pitch__about backthis-pitch__section--dark">
         <div className="backthis-pitch__about-container">
           <div className="backthis-pitch__animate backthis-pitch__about-photo">
-            <img src={require('../../images/australia-trip/paddle-out-smile.jpg')} alt="Jamie Caudill" />
+            <video
+              src="/videos/120626-highlight.mp4"
+              poster={require('../../images/australia-trip/paddle-out-smile.jpg')}
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+            />
+            <button
+              type="button"
+              className="backthis-pitch__about-mute-toggle"
+              onClick={() => setIsMuted((muted) => !muted)}
+              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+            >
+              {isMuted ? 'Unmute' : 'Mute'}
+            </button>
           </div>
           <div className="backthis-pitch__about-text">
             <p className="backthis-pitch__kicker">Creator</p>
             <h2 className="backthis-pitch__title">That's Me</h2>
             <p className="backthis-pitch__about-bio">{aboutMe}</p>
+            <p className="backthis-pitch__about-bio">
+              {pitch.grandmother.slice(0, maroonBellesIndex)}
+              <a href={pitch.maroonBellesSourceUrl} target="_blank" rel="noreferrer">{maroonBellesMarker}</a>
+              {pitch.grandmother.slice(maroonBellesIndex + maroonBellesMarker.length)}
+            </p>
           </div>
         </div>
-
-        <Swiper
-          className="backthis-pitch__pillars"
-          modules={[Autoplay, Navigation]}
-          spaceBetween={24}
-          slidesPerView={4}
-          loop={true}
-          navigation={true}
-          autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          breakpoints={{
-            0: { slidesPerView: 2 },
-            640: { slidesPerView: 3 },
-            900: { slidesPerView: 4 },
-          }}
-        >
-          {pillars.map((pillar) => (
-            <SwiperSlide className="backthis-pitch__pillar" key={pillar.label}>
-              <img src={pillar.image} alt={pillar.label} />
-              <span className="backthis-pitch__pillar-label">{pillar.label}</span>
-            </SwiperSlide>
-          ))}
-        </Swiper>
       </div>
 
       <div className="backthis-pitch__section backthis-pitch__audience backthis-pitch__section--light">
@@ -269,10 +305,11 @@ const BackThisPitch = () => {
       <div className="backthis-pitch__section backthis-pitch__cta backthis-pitch__section--light">
         <div className="backthis-pitch__animate backthis-pitch__cta-content">
           <p className="backthis-pitch__kicker">Let's Go</p>
-          <h2 className="backthis-pitch__title">Help Make This Real</h2>
+          <h2 className="backthis-pitch__title">Turn Inspiration Into Action</h2>
           <p className="backthis-pitch__cta-subtext">
-            The campaign is launching soon — reach out and I'll make sure you're
-            first to know, or back the project directly today.
+            The campaign is launching soon. If you believe in protecting the wild places that
+            bring us together, I'd love to have you involved. Reach out to learn more, be among
+            the first to support the campaign, or help bring this vision to life.
           </p>
           <div className="backthis-pitch__cta-links">
             <a className="backthis-pitch__cta-link" href="mailto:j.caudill7177@gmail.com">Email</a>

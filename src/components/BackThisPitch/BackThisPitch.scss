@@ -83,15 +83,25 @@ html {
   overflow: hidden;
 }
 
+.backthis-pitch__hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
 .backthis-pitch__hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(180deg, rgba($charcoal, 0.3) 0%, rgba($charcoal, 0.8) 100%);
 }
 
 .backthis-pitch__hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 760px;
   text-align: center;
   color: $white;
@@ -153,12 +163,36 @@ html {
 }
 
 .backthis-pitch__about-photo {
-  flex: 0 0 34%;
+  position: relative;
+  flex: 0 0 50%;
 
-  img {
+  img,
+  video {
     width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     display: block;
     border-radius: 4px;
+  }
+}
+
+.backthis-pitch__about-mute-toggle {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  padding: .5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .5);
+  color: $white;
+  font-family: 'Inter', sans-serif;
+  font-size: .8rem;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .2s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, .75);
   }
 }
 
@@ -174,12 +208,26 @@ html {
 .backthis-pitch__about-bio {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.65;
   color: $white;
+
+  a {
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .2s ease-in-out;
+
+    &:hover {
+      color: $blue;
+    }
+  }
 }
 
-.backthis-pitch__pillars,
+.backthis-pitch__about-bio + .backthis-pitch__about-bio {
+  margin-top: 1.25rem;
+}
+
 .backthis-pitch__tone-tiles {
   max-width: 1100px;
   width: 100%;
@@ -216,11 +264,6 @@ html {
   }
 }
 
-.backthis-pitch__pillars .swiper-button-next,
-.backthis-pitch__pillars .swiper-button-prev {
-  color: $white;
-}
-
 .backthis-pitch__section--light .backthis-pitch__tone-tiles .swiper-button-next,
 .backthis-pitch__section--light .backthis-pitch__tone-tiles .swiper-button-prev {
   color: $charcoal;
@@ -231,36 +274,53 @@ html {
   color: $white;
 }
 
-.backthis-pitch__pillar {
-  position: relative;
-  border-radius: 4px;
-  overflow: hidden;
+/* ---------- Color Palette & Tone ---------- */
 
-  img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    display: block;
+.backthis-pitch__tone-intro {
+  max-width: 700px;
+  margin: 0 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.backthis-pitch__tone-intro-text {
+  margin: 0;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.65;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color .2s ease-in-out;
   }
 }
 
-.backthis-pitch__pillar-label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: .75rem;
-  background: linear-gradient(180deg, rgba($charcoal, 0) 0%, rgba($charcoal, 0.8) 100%);
-  color: $white;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: .75rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  text-align: center;
+.backthis-pitch__section--light .backthis-pitch__tone-intro-text {
+  color: rgba($charcoal, 0.85);
+
+  a {
+    color: $charcoal;
+
+    &:hover {
+      color: $blue;
+    }
+  }
 }
 
-/* ---------- Color Palette & Tone ---------- */
+.backthis-pitch__section--dark .backthis-pitch__tone-intro-text {
+  color: rgba(255, 255, 255, 0.85);
+
+  a {
+    color: $white;
+
+    &:hover {
+      color: $blue;
+    }
+  }
+}
 
 .backthis-pitch__tone-swatches {
   display: flex;
@@ -422,19 +482,23 @@ html {
   text-align: left;
 }
 
-.backthis-pitch__adventure-subtitle {
-  margin: 0 0 1.5rem;
-  font-family: 'Inter', sans-serif;
-  font-style: italic;
-  font-size: 1.05rem;
-  color: rgba($charcoal, 0.65);
+.backthis-pitch__adventure-subsection {
+  margin-bottom: 1.75rem;
+}
+
+/* Each subsection label reuses .backthis-pitch__kicker as-is (same small */
+/* grey caps as "THE MISSION"); subtext reuses .backthis-pitch__title, */
+/* scaled down so three repeats don't compete with the main heading. */
+.backthis-pitch__mission-subtext {
+  font-size: 2.1rem;
+  margin-bottom: .75rem;
 }
 
 .backthis-pitch__adventure-description {
   margin: 0 0 1.75rem;
   font-family: 'Inter', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.15rem;
+  line-height: 1.7;
   color: $charcoal;
 
   a {
@@ -449,31 +513,13 @@ html {
   }
 }
 
-.backthis-pitch__adventure-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 1.25rem 1.5rem;
-    background-color: rgba($charcoal, 0.04);
-    border-top: 3px solid $blue;
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: $charcoal;
-  }
-}
-
 .backthis-pitch__adventure-image {
   flex: 0 0 34%;
 
-  img {
+  img,
+  video {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 9 / 16;
     object-fit: cover;
     display: block;
     border-radius: 4px;
@@ -488,7 +534,7 @@ html {
   margin: 0 0 3rem;
   text-align: center;
   font-family: 'Inter', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.5;
 }
 
@@ -540,6 +586,55 @@ html {
   }
 }
 
+.backthis-pitch__partnership-photos {
+  max-width: 900px;
+  width: 100%;
+  margin-top: .5rem;
+  /* Kept under the Swiper spaceBetween (24px): any wider and the looped slide */
+  /* wrapping around peeks into this gutter, since it sits inside the Swiper's */
+  /* own clip box rather than outside it. */
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    background: none;
+    transition: opacity .2s ease-in-out;
+    color: $charcoal;
+
+    &::after {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    &.swiper-button-disabled {
+      opacity: .3;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 0;
+  }
+
+  .swiper-button-next {
+    right: 0;
+  }
+}
+
+.backthis-pitch__partnership-photo {
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(37, 39, 43, 0.15);
+  }
+}
+
 .backthis-pitch__partnership-asks {
   display: flex;
   gap: 2rem;
@@ -557,13 +652,13 @@ html {
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.02em;
-    font-size: 1.1rem;
+    font-size: 1.25rem;
   }
 
   p {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    font-size: .95rem;
+    font-size: 1.15rem;
     line-height: 1.5;
   }
 }
@@ -637,6 +732,7 @@ html {
   .backthis-pitch__about-container,
   .backthis-pitch__adventure-container {
     flex-direction: column;
+    align-items: center;
     gap: 2.5rem;
   }
 
@@ -678,8 +774,8 @@ html {
     height: 130px;
   }
 
-  .backthis-pitch__pillars,
-  .backthis-pitch__tone-tiles {
+  .backthis-pitch__tone-tiles,
+  .backthis-pitch__partnership-photos {
     .swiper-button-next,
     .swiper-button-prev {
       width: 18px;
