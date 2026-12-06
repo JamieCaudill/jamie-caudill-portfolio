@@ -587,9 +587,8 @@ html {
 }
 
 .backthis-pitch__partnership-photos {
-  max-width: 560px;
+  max-width: 1100px;
   width: 100%;
-  margin-top: .5rem;
   /* Kept under the Swiper spaceBetween (24px): any wider and the looped slide */
   /* wrapping around peeks into this gutter, since it sits inside the Swiper's */
   /* own clip box rather than outside it. */
@@ -603,7 +602,6 @@ html {
     margin-top: -10px;
     background: none;
     transition: opacity .2s ease-in-out;
-    color: $charcoal;
 
     &::after {
       font-size: 1rem;
@@ -624,14 +622,22 @@ html {
   }
 }
 
+.backthis-pitch__section--light .backthis-pitch__partnership-photos .swiper-button-next,
+.backthis-pitch__section--light .backthis-pitch__partnership-photos .swiper-button-prev {
+  color: $charcoal;
+}
+
 .backthis-pitch__partnership-photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 4px;
+
   img {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    height: 100%;
     object-fit: cover;
     display: block;
-    border-radius: 4px;
-    box-shadow: 0 10px 24px rgba(37, 39, 43, 0.15);
   }
 }
 
