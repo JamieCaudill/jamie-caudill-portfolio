@@ -7,7 +7,7 @@
 import './BackThisPitch.scss';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -62,8 +62,24 @@ const fundingCategories = [
 
 const BackThisPitch = () => {
   const [isMuted, setIsMuted] = useState(true);
+  const heroVideoRef = useRef(null);
+  const aboutVideoRef = useRef(null);
+  const missionVideoRef = useRef(null);
 
   useLayoutEffect(() => {
+    // Mobile Safari/Chrome only honor autoplay if a video is actually muted
+    // (as a DOM property, not just the JSX attribute) before play() is
+    // attempted, and some mobile browsers ignore the autoPlay attribute
+    // entirely on a video inserted by React — so set muted and call play()
+    // ourselves as a fallback. play() can still reject (e.g. iOS Low Power
+    // Mode), which is fine to swallow since there's no further fallback for that.
+    [heroVideoRef, aboutVideoRef, missionVideoRef].forEach((ref) => {
+      const video = ref.current;
+      if (!video) return;
+      video.muted = true;
+      video.play().catch(() => {});
+    })
+
     gsap.fromTo(".backthis-pitch__hero-content", {
       opacity: 0,
       y: 20,
@@ -101,6 +117,7 @@ const BackThisPitch = () => {
     <main className="backthis-pitch">
       <div className="backthis-pitch__hero" style={{ backgroundImage: `url(${pitch.heroImage})` }}>
         <video
+          ref={heroVideoRef}
           className="backthis-pitch__hero-video"
           src="/videos/120626-highlight-2.mp4"
           autoPlay
@@ -142,6 +159,7 @@ const BackThisPitch = () => {
           </div>
           <div className="backthis-pitch__animate backthis-pitch__adventure-image">
             <video
+              ref={missionVideoRef}
               src="/videos/new-zealand-road-trip-1080x1920-24fps-classic-outdoor-wyWjpO2.mp4"
               poster={require('../../images/IMG_9539.JPG')}
               autoPlay
@@ -235,6 +253,7 @@ const BackThisPitch = () => {
         <div className="backthis-pitch__about-container">
           <div className="backthis-pitch__animate backthis-pitch__about-photo">
             <video
+              ref={aboutVideoRef}
               src="/videos/120626-highlight.mp4"
               poster={require('../../images/australia-trip/paddle-out-smile.jpg')}
               autoPlay
