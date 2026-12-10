@@ -1,5 +1,118 @@
 # Changelog
 
+## 2026-12-10
+
+### Added a fixed header and a Substack signup widget to /thedefenders
+
+The hero video on `/thedefenders` showed a generic photo (`IMG_9535.JPG`, via a CSS
+`background-image` behind the video) until the video actually started playing.
+Replaced it with a real poster frame extracted from the hero video itself via
+`ffmpeg` (saved as `public/videos/120626-highlight-2-poster.jpg`), plus a small
+CSS spinner overlay that fades out once the video reports it's playing.
+
+`src/components/BackThisPitch/BackThisPitch.js:139-150`
+```jsx
+<div className="backthis-pitch__hero" id="backthis-pitch-top">
+  <video
+    ref={heroVideoRef}
+    className="backthis-pitch__hero-video"
+    src="/videos/120626-highlight-2.mp4"
+    poster="/videos/120626-highlight-2-poster.jpg"
+    autoPlay
+    muted
+    loop
+    playsInline
+    onPlaying={() => setIsHeroVideoPlaying(true)}
+  />
+  {!isHeroVideoPlaying && <div className="backthis-pitch__hero-spinner" />}
+```
+
+`src/components/BackThisPitch/BackThisPitch.scss:198-216`
+```scss
+.backthis-pitch__hero-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 3px solid rgba($white, 0.3);
+  border-top-color: $white;
+  border-radius: 50%;
+  animation: backthis-pitch-spin 0.9s linear infinite;
+}
+
+@keyframes backthis-pitch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+```
+
+The now-unused `heroImage` field was removed from this page's own data file
+(`src/data/backthis-pitch.js`) — `IMG_9535.JPG` itself is kept, since the other
+sponsorship pitch pages still use it as their hero background.
+
+Also added a fixed header (brand link, anchor nav to each section, and a "Join
+the Email List" CTA), matching the main site's `Navbar` pattern but scoped to this
+page's own charcoal/blue palette and Anton/Inter type.
+
+`src/components/BackThisPitch/BackThisPitch.js:129-137`
+```jsx
+<header className="backthis-pitch__header">
+  <a className="backthis-pitch__header-brand" href="#backthis-pitch-top">The Defenders</a>
+  <nav className="backthis-pitch__header-links">
+    {navLinks.map((link) => (
+      <a className="backthis-pitch__header-link" href={link.href} key={link.label}>{link.label}</a>
+    ))}
+  </nav>
+  <a className="backthis-pitch__header-cta" href="#backthis-pitch-join">Join the Email List</a>
+</header>
+```
+
+`src/components/BackThisPitch/BackThisPitch.js:49-56`
+```js
+const navLinks = [
+  { label: "Mission", href: "#backthis-pitch-mission" },
+  { label: "Tone", href: "#backthis-pitch-tone" },
+  { label: "Track Record", href: "#backthis-pitch-track-record" },
+  { label: "Creator", href: "#backthis-pitch-creator" },
+  { label: "Audience", href: "#backthis-pitch-audience" },
+  { label: "The Ask", href: "#backthis-pitch-ask" },
+]
+```
+
+Finally, added the same Substack embed widget already used on the main site's
+Contact section to this page's closing CTA (it previously only linked out to
+Substack, with no inline signup form), placed above the Email/Instagram/Substack
+links, and reworked the CTA copy to point at it.
+
+`src/components/BackThisPitch/BackThisPitch.js:356-374`
+```jsx
+<div className="backthis-pitch__section backthis-pitch__cta backthis-pitch__section--light" id="backthis-pitch-join">
+  <div className="backthis-pitch__animate backthis-pitch__cta-content">
+    <p className="backthis-pitch__kicker">Let's Go</p>
+    <h2 className="backthis-pitch__title">Turn Inspiration Into Action</h2>
+    <p className="backthis-pitch__cta-subtext">
+      The campaign is launching soon. If you believe in protecting the wild places that
+      bring us together, I'd love to have you involved. Join the email list below to be
+      the first to know when it goes live, reach out to learn more, or help bring this
+      vision to life.
+    </p>
+    <div className="backthis-pitch__cta-embed">
+      <p className="backthis-pitch__cta-embed-title">Join the Email List</p>
+      <iframe src="https://jamcaudill.substack.com/embed" width="480" height="320" style={{ border: '1px solid #EEE', background: 'white' }} frameBorder="0" scrolling="no" title="Join the email list"></iframe>
+    </div>
+    <div className="backthis-pitch__cta-links">
+      <a className="backthis-pitch__cta-link" href="mailto:j.caudill7177@gmail.com">Email</a>
+      <a className="backthis-pitch__cta-link" href="https://www.instagram.com/jam.caudill/" target="_blank" rel="noreferrer">Instagram</a>
+      <a className="backthis-pitch__cta-link" href="https://substack.com/@jamcaudill" target="_blank" rel="noreferrer">Substack</a>
+    </div>
+  </div>
+</div>
+```
+
 ## 2026-11-13
 
 ### Added a standalone /stays page listing all three package tiers

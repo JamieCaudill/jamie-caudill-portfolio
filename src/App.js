@@ -1,6 +1,7 @@
 import './App.scss';
 import Intro from './components/Intro/Intro';
 import React from 'react';
+import Navbar from './components/Navbar/Navbar';
 import About from './components/About/About';
 import Portfolio from './components/Portfolio/Portfolio';
 import Packages from './components/Packages/Packages';
@@ -11,6 +12,7 @@ function App() {
 
   return (
     <main className="app">
+      <Navbar />
       <Intro />
       <About />
       <Portfolio />

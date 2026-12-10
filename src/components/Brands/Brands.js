@@ -27,7 +27,7 @@ const Brands = () => {
   }, [])
 
   return (
-    <div className="brands">
+    <div className="brands" id="brands">
       <div className="brands__content">
         <p className="brands__kicker">Brands</p>
         <h1 className="brands__title">Built to Last</h1>

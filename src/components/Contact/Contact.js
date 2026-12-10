@@ -39,6 +39,10 @@ const Contact = () => {
           <a className="contact__link" href="https://www.instagram.com/jam.caudill/" target="_blank" rel="noreferrer">Instagram</a>
           <a className="contact__link" href="https://substack.com/@jamcaudill" target="_blank" rel="noreferrer">Substack</a>
         </div>
+        <div className="contact__embed">
+          <p className="contact__embed-title">Join the Email List</p>
+          <iframe src="https://jamcaudill.substack.com/embed" width="480" height="320" style={{ border: '1px solid #EEE', background: 'white' }} frameBorder="0" scrolling="no" title="Join the email list"></iframe>
+        </div>
       </div>
     </div>
   )

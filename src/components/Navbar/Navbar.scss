@@ -1,0 +1,94 @@
+/* Navbar.scss */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap');
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: .9rem 2rem;
+  background-color: rgba(28, 26, 23, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.navbar__brand {
+  flex: 0 0 auto;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navbar__link {
+  font-family: 'Inter', sans-serif;
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease-in-out;
+}
+
+.navbar__link:hover {
+  color: #fff;
+}
+
+.navbar__cta {
+  flex: 0 0 auto;
+  padding: .5rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease-in-out, border-color .2s ease-in-out;
+}
+
+.navbar__cta:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+@media screen and (max-width: 800px) {
+  .navbar {
+    padding: .8rem 1.25rem;
+  }
+
+  .navbar__links {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .navbar__brand {
+    font-size: 1.1rem;
+  }
+
+  .navbar__cta {
+    padding: .45rem .85rem;
+    font-size: .7rem;
+  }
+}

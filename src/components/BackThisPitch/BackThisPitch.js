@@ -14,6 +14,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import pitch from '../../data/backthis-pitch';
 import aboutMe from '../../data/about-me';
+import ReadMore from '../ReadMore/ReadMore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,6 +46,15 @@ const partnershipPhotos = [
   { image: require('../../images/DSC08821.jpg'), alt: "Surfrider Foundation photoshoot" },
 ]
 
+const navLinks = [
+  { label: "Mission", href: "#backthis-pitch-mission" },
+  { label: "Tone", href: "#backthis-pitch-tone" },
+  { label: "Track Record", href: "#backthis-pitch-track-record" },
+  { label: "Creator", href: "#backthis-pitch-creator" },
+  { label: "Audience", href: "#backthis-pitch-audience" },
+  { label: "The Ask", href: "#backthis-pitch-ask" },
+]
+
 const fundingCategories = [
   {
     title: "Travel & Logistics",
@@ -62,6 +72,7 @@ const fundingCategories = [
 
 const BackThisPitch = () => {
   const [isMuted, setIsMuted] = useState(true);
+  const [isHeroVideoPlaying, setIsHeroVideoPlaying] = useState(false);
   const heroVideoRef = useRef(null);
   const aboutVideoRef = useRef(null);
   const missionVideoRef = useRef(null);
@@ -115,16 +126,29 @@ const BackThisPitch = () => {
 
   return (
     <main className="backthis-pitch">
-      <div className="backthis-pitch__hero" style={{ backgroundImage: `url(${pitch.heroImage})` }}>
+      <header className="backthis-pitch__header">
+        <a className="backthis-pitch__header-brand" href="#backthis-pitch-top">The Defenders</a>
+        <nav className="backthis-pitch__header-links">
+          {navLinks.map((link) => (
+            <a className="backthis-pitch__header-link" href={link.href} key={link.label}>{link.label}</a>
+          ))}
+        </nav>
+        <a className="backthis-pitch__header-cta" href="#backthis-pitch-join">Join the Email List</a>
+      </header>
+
+      <div className="backthis-pitch__hero" id="backthis-pitch-top">
         <video
           ref={heroVideoRef}
           className="backthis-pitch__hero-video"
           src="/videos/120626-highlight-2.mp4"
+          poster="/videos/120626-highlight-2-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
+          onPlaying={() => setIsHeroVideoPlaying(true)}
         />
+        {!isHeroVideoPlaying && <div className="backthis-pitch__hero-spinner" />}
         <div className="backthis-pitch__hero-overlay" />
         <div className="backthis-pitch__hero-content">
           <p className="backthis-pitch__hero-kicker">A Documentary In The Making</p>
@@ -136,25 +160,31 @@ const BackThisPitch = () => {
         </div>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__adventure backthis-pitch__section--light">
+      <div className="backthis-pitch__section backthis-pitch__adventure backthis-pitch__section--light" id="backthis-pitch-mission">
         <div className="backthis-pitch__adventure-container">
           <div className="backthis-pitch__adventure-text">
             <div className="backthis-pitch__adventure-subsection">
               <p className="backthis-pitch__kicker">The Location</p>
               <p className="backthis-pitch__title backthis-pitch__mission-subtext">{pitch.mission.location.subtext}</p>
-              <p className="backthis-pitch__adventure-description">{pitch.mission.location.body}</p>
+              <ReadMore collapsedHeight={100}>
+                <p className="backthis-pitch__adventure-description">{pitch.mission.location.body}</p>
+              </ReadMore>
             </div>
 
             <div className="backthis-pitch__adventure-subsection">
               <p className="backthis-pitch__kicker">The Vision</p>
               <p className="backthis-pitch__title backthis-pitch__mission-subtext">{pitch.mission.vision.subtext}</p>
-              <p className="backthis-pitch__adventure-description">{pitch.mission.vision.body}</p>
+              <ReadMore collapsedHeight={100}>
+                <p className="backthis-pitch__adventure-description">{pitch.mission.vision.body}</p>
+              </ReadMore>
             </div>
 
             <div className="backthis-pitch__adventure-subsection">
               <p className="backthis-pitch__kicker">The Goal</p>
               <p className="backthis-pitch__title backthis-pitch__mission-subtext">{pitch.mission.motivation.subtext}</p>
-              <p className="backthis-pitch__adventure-description">{pitch.mission.motivation.body}</p>
+              <ReadMore collapsedHeight={100}>
+                <p className="backthis-pitch__adventure-description">{pitch.mission.motivation.body}</p>
+              </ReadMore>
             </div>
           </div>
           <div className="backthis-pitch__animate backthis-pitch__adventure-image">
@@ -171,7 +201,7 @@ const BackThisPitch = () => {
         </div>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__tone backthis-pitch__section--dark">
+      <div className="backthis-pitch__section backthis-pitch__tone backthis-pitch__section--dark" id="backthis-pitch-tone">
         <h2 className="backthis-pitch__title">Color Palette &amp; Tone</h2>
 
         <div className="backthis-pitch__animate backthis-pitch__tone-intro">
@@ -210,7 +240,7 @@ const BackThisPitch = () => {
         </Swiper>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__partnership backthis-pitch__section--light">
+      <div className="backthis-pitch__section backthis-pitch__partnership backthis-pitch__section--light" id="backthis-pitch-track-record">
         <p className="backthis-pitch__kicker">Track Record</p>
         <h2 className="backthis-pitch__title">A Track Record Worth Building On</h2>
         <p className="backthis-pitch__partnership-text">
@@ -249,7 +279,7 @@ const BackThisPitch = () => {
         </div>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__about backthis-pitch__section--dark">
+      <div className="backthis-pitch__section backthis-pitch__about backthis-pitch__section--dark" id="backthis-pitch-creator">
         <div className="backthis-pitch__about-container">
           <div className="backthis-pitch__animate backthis-pitch__about-photo">
             <video
@@ -273,17 +303,19 @@ const BackThisPitch = () => {
           <div className="backthis-pitch__about-text">
             <p className="backthis-pitch__kicker">Creator</p>
             <h2 className="backthis-pitch__title">That's Me</h2>
-            <p className="backthis-pitch__about-bio">{aboutMe}</p>
-            <p className="backthis-pitch__about-bio">
-              {pitch.grandmother.slice(0, maroonBellesIndex)}
-              <a href={pitch.maroonBellesSourceUrl} target="_blank" rel="noreferrer">{maroonBellesMarker}</a>
-              {pitch.grandmother.slice(maroonBellesIndex + maroonBellesMarker.length)}
-            </p>
+            <ReadMore collapsedHeight={115}>
+              <p className="backthis-pitch__about-bio">{aboutMe}</p>
+              <p className="backthis-pitch__about-bio">
+                {pitch.grandmother.slice(0, maroonBellesIndex)}
+                <a href={pitch.maroonBellesSourceUrl} target="_blank" rel="noreferrer">{maroonBellesMarker}</a>
+                {pitch.grandmother.slice(maroonBellesIndex + maroonBellesMarker.length)}
+              </p>
+            </ReadMore>
           </div>
         </div>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__audience backthis-pitch__section--light">
+      <div className="backthis-pitch__section backthis-pitch__audience backthis-pitch__section--light" id="backthis-pitch-audience">
         <p className="backthis-pitch__kicker">Audience</p>
         <h2 className="backthis-pitch__title">Who's Watching</h2>
 
@@ -303,7 +335,7 @@ const BackThisPitch = () => {
         </div>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__funding backthis-pitch__section--dark">
+      <div className="backthis-pitch__section backthis-pitch__funding backthis-pitch__section--dark" id="backthis-pitch-ask">
         <p className="backthis-pitch__kicker">The Ask</p>
         <h2 className="backthis-pitch__title">Where Your Support Goes</h2>
         <p className="backthis-pitch__partnership-text">
@@ -321,18 +353,24 @@ const BackThisPitch = () => {
         </div>
       </div>
 
-      <div className="backthis-pitch__section backthis-pitch__cta backthis-pitch__section--light">
+      <div className="backthis-pitch__section backthis-pitch__cta backthis-pitch__section--light" id="backthis-pitch-join">
         <div className="backthis-pitch__animate backthis-pitch__cta-content">
           <p className="backthis-pitch__kicker">Let's Go</p>
           <h2 className="backthis-pitch__title">Turn Inspiration Into Action</h2>
           <p className="backthis-pitch__cta-subtext">
             The campaign is launching soon. If you believe in protecting the wild places that
-            bring us together, I'd love to have you involved. Reach out to learn more, be among
-            the first to support the campaign, or help bring this vision to life.
+            bring us together, I'd love to have you involved. Join the email list below to be
+            the first to know when it goes live, reach out to learn more, or help bring this
+            vision to life.
           </p>
+          <div className="backthis-pitch__cta-embed">
+            <p className="backthis-pitch__cta-embed-title">Join the Email List</p>
+            <iframe src="https://jamcaudill.substack.com/embed" width="480" height="320" style={{ border: '1px solid #EEE', background: 'white' }} frameBorder="0" scrolling="no" title="Join the email list"></iframe>
+          </div>
           <div className="backthis-pitch__cta-links">
             <a className="backthis-pitch__cta-link" href="mailto:j.caudill7177@gmail.com">Email</a>
             <a className="backthis-pitch__cta-link" href="https://www.instagram.com/jam.caudill/" target="_blank" rel="noreferrer">Instagram</a>
+            <a className="backthis-pitch__cta-link" href="https://substack.com/@jamcaudill" target="_blank" rel="noreferrer">Substack</a>
           </div>
         </div>
       </div>

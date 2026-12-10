@@ -31,7 +31,6 @@ const backThisPitch = {
   tone: {
     visualApproach: "The visual approach will be quiet and meditative: slow-motion surf and nature footage paired with honest, sit-down interviews with the people on the front lines of conservation.",
   },
-  heroImage: require('../images/IMG_9535.JPG'),
   audience: {
     followers: "26K",
     platform: "Instagram",

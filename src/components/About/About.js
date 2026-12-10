@@ -41,7 +41,7 @@ const About = () => {
   }, [])
 
   return (
-    <div className="about">
+    <div className="about" id="about">
       <div className="about__container">
         <div className="about__image">
           <img className="about__image-image" src={require('../../images/portrait-climbing.jpg')} alt="Jamie Caudill" />

@@ -31,7 +31,7 @@ const Packages = () => {
   }, [])
 
   return (
-    <div className="packages">
+    <div className="packages" id="packages">
       <div className="packages__header">
         <p className="packages__kicker">Packages</p>
         <h1 className="packages__title">Stay &amp; Create</h1>

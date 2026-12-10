@@ -32,7 +32,7 @@ const Portfolio = () => {
   }, [])
 
   return (
-    <div className="portfolio">
+    <div className="portfolio" id="portfolio">
       <div className="portfolio__header">
         <p className="portfolio__kicker">Portfolio</p>
         <h1 className="portfolio__title">Featured Work</h1>
