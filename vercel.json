@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/thedefenders", "destination": "https://www.thedefendersdocumentary.com/", "permanent": true }
+  ]
+}

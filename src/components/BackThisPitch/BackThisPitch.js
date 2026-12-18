@@ -14,6 +14,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import pitch from '../../data/backthis-pitch';
 import aboutMe from '../../data/about-me';
+import defenders from '../../data/defenders-data';
 import ReadMore from '../ReadMore/ReadMore';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -48,6 +49,7 @@ const partnershipPhotos = [
 
 const navLinks = [
   { label: "Mission", href: "#backthis-pitch-mission" },
+  { label: "Defenders", href: "#backthis-pitch-defenders" },
   { label: "Tone", href: "#backthis-pitch-tone" },
   { label: "Track Record", href: "#backthis-pitch-track-record" },
   { label: "Creator", href: "#backthis-pitch-creator" },
@@ -198,6 +200,26 @@ const BackThisPitch = () => {
               playsInline
             />
           </div>
+        </div>
+      </div>
+
+      <div className="backthis-pitch__section backthis-pitch__defenders backthis-pitch__section--light" id="backthis-pitch-defenders">
+        <p className="backthis-pitch__kicker">Meet the Defenders</p>
+        <h2 className="backthis-pitch__title">The People On The Front Lines</h2>
+        <p className="backthis-pitch__partnership-text">
+          The heart of this film is the people giving the wilderness a voice.
+          Here's who I'll be featuring along the way.
+        </p>
+
+        <div className="backthis-pitch__defenders-grid">
+          {defenders.map((defender, index) => (
+            <div className="backthis-pitch__animate backthis-pitch__defender-card" key={index}>
+              <img className="backthis-pitch__defender-photo" src={defender.photo} alt={defender.name} />
+              <h3 className="backthis-pitch__defender-name">{defender.name}</h3>
+              {defender.role && <p className="backthis-pitch__defender-role">{defender.role}</p>}
+              {defender.bio && <p className="backthis-pitch__defender-bio">{defender.bio}</p>}
+            </div>
+          ))}
         </div>
       </div>
 

@@ -13,20 +13,27 @@ import SunBumPitch from './components/SunBumPitch/SunBumPitch';
 import ZealOpticsPitch from './components/ZealOpticsPitch/ZealOpticsPitch';
 import reportWebVitals from './reportWebVitals';
 
+const siteVariant = process.env.REACT_APP_SITE_VARIANT || 'portfolio';
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/stays" element={<Stays />} />
-        <Route path="/sponsorship" element={<SponsorshipPitch />} />
-        <Route path="/thedefenders" element={<BackThisPitch />} />
-        <Route path="/sponsorship/surfrider-foundation" element={<SurfriderPitch />} />
-        <Route path="/sponsorship/outerknown" element={<OuterknownPitch />} />
-        <Route path="/sponsorship/patagonia" element={<PatagoniaPitch />} />
-        <Route path="/sponsorship/sun-bum" element={<SunBumPitch />} />
-        <Route path="/sponsorship/zeal-optics" element={<ZealOpticsPitch />} />
+        {siteVariant === 'defenders' ? (
+          <Route path="/" element={<BackThisPitch />} />
+        ) : (
+          <>
+            <Route path="/" element={<App />} />
+            <Route path="/stays" element={<Stays />} />
+            <Route path="/sponsorship" element={<SponsorshipPitch />} />
+            <Route path="/sponsorship/surfrider-foundation" element={<SurfriderPitch />} />
+            <Route path="/sponsorship/outerknown" element={<OuterknownPitch />} />
+            <Route path="/sponsorship/patagonia" element={<PatagoniaPitch />} />
+            <Route path="/sponsorship/sun-bum" element={<SunBumPitch />} />
+            <Route path="/sponsorship/zeal-optics" element={<ZealOpticsPitch />} />
+          </>
+        )}
       </Routes>
     </BrowserRouter>
   </React.StrictMode>

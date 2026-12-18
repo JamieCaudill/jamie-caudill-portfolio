@@ -390,6 +390,71 @@ html {
   color: $white;
 }
 
+/* ---------- Meet the Defenders ---------- */
+
+.backthis-pitch__defenders-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.75rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.backthis-pitch__defender-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.backthis-pitch__defender-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.backthis-pitch__defender-name {
+  margin: 0 0 .4rem;
+  font-family: 'Anton', 'Inter', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.backthis-pitch__defender-role {
+  margin: 0 0 .6rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba($charcoal, 0.65);
+}
+
+.backthis-pitch__defender-bio {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: rgba($charcoal, 0.75);
+}
+
+@media screen and (max-width: 900px) {
+  .backthis-pitch__defenders-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .backthis-pitch__defenders-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Color Palette & Tone ---------- */
 
 .backthis-pitch__tone-intro {
