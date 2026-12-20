@@ -48,6 +48,7 @@ const partnershipPhotos = [
 ]
 
 const navLinks = [
+  { label: "Watch", href: "#backthis-pitch-video" },
   { label: "Mission", href: "#backthis-pitch-mission" },
   { label: "About Me", href: "#backthis-pitch-creator" },
   { label: "The Campaign", href: "#backthis-pitch-ask" },
@@ -169,6 +170,20 @@ const BackThisPitch = () => {
         </div>
       </div>
 
+      <div className="backthis-pitch__section backthis-pitch__video backthis-pitch__section--dark" id="backthis-pitch-video">
+        <p className="backthis-pitch__kicker">Watch the Pitch</p>
+        <h2 className="backthis-pitch__title">The Story, In Five Minutes</h2>
+        <div className="backthis-pitch__animate backthis-pitch__video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/wniUaJQOU3A"
+            title="The Defenders — Documentary Pitch"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+      </div>
+
       <div className="backthis-pitch__section backthis-pitch__adventure backthis-pitch__section--light" id="backthis-pitch-mission">
         <div className="backthis-pitch__adventure-container">
           <div className="backthis-pitch__adventure-text">
@@ -202,7 +217,7 @@ const BackThisPitch = () => {
             <video
               ref={missionVideoRef}
               src="/videos/new-zealand-road-trip-1080x1920-24fps-classic-outdoor-wyWjpO2.mp4"
-              poster={require('../../images/IMG_9539.JPG')}
+              poster={require('../../images/new-zealand-map-poster.jpg')}
               autoPlay
               muted
               loop

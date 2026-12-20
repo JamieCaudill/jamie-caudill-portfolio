@@ -317,6 +317,24 @@ html {
   margin-top: 2rem;
 }
 
+/* ---------- Watch the Pitch ---------- */
+
+.backthis-pitch__video-embed {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  margin-top: 1rem;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+  }
+}
+
 /* ---------- That's Me ---------- */
 
 .backthis-pitch__about-container {
