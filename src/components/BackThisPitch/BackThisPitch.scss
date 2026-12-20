@@ -9,6 +9,7 @@
 $blue: #B4CDDD;
 $charcoal: #25272B;
 $white: #FFFFFF;
+$coral: #CB603E;
 
 html {
   scroll-behavior: smooth;
@@ -92,6 +93,42 @@ html {
   border-color: $white;
 }
 
+.backthis-pitch__header-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.backthis-pitch__donate-btn {
+  display: inline-block;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $white;
+  background-color: $coral;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .2s ease-in-out;
+}
+
+.backthis-pitch__donate-btn:hover {
+  background-color: #a84f32;
+}
+
+.backthis-pitch__donate-btn--header {
+  padding: .5rem 1.25rem;
+  font-size: .8rem;
+}
+
+.backthis-pitch__donate-btn--hero {
+  padding: .9rem 2.25rem;
+  font-size: 1rem;
+}
+
 @media screen and (max-width: 800px) {
   .backthis-pitch__header {
     padding: .8rem 1.25rem;
@@ -107,7 +144,16 @@ html {
     font-size: .95rem;
   }
 
+  .backthis-pitch__header-actions {
+    gap: .5rem;
+  }
+
   .backthis-pitch__header-cta {
+    padding: .45rem .85rem;
+    font-size: .7rem;
+  }
+
+  .backthis-pitch__donate-btn--header {
     padding: .45rem .85rem;
     font-size: .7rem;
   }
@@ -267,6 +313,10 @@ html {
   opacity: .95;
 }
 
+.backthis-pitch__donate-form--hero {
+  margin-top: 2rem;
+}
+
 /* ---------- That's Me ---------- */
 
 .backthis-pitch__about-container {
@@ -407,12 +457,32 @@ html {
   text-align: center;
 }
 
-.backthis-pitch__defender-photo {
+.backthis-pitch__defender-photo-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.backthis-pitch__defender-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 4px;
-  margin-bottom: 1rem;
+}
+
+.backthis-pitch__defender-photo--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.backthis-pitch__defender-photo-wrap:hover .backthis-pitch__defender-photo--hover {
+  opacity: 1;
 }
 
 .backthis-pitch__defender-name {
@@ -583,6 +653,20 @@ html {
 
 /* ---------- Audience ---------- */
 
+.backthis-pitch__subsection-divider {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4rem;
+  padding-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.backthis-pitch__section--light .backthis-pitch__subsection-divider {
+  border-top-color: rgba($charcoal, 0.12);
+}
+
 .backthis-pitch__audience-stats {
   display: flex;
   justify-content: center;
@@ -644,6 +728,10 @@ html {
 }
 
 /* ---------- The Mission ---------- */
+
+.backthis-pitch__mission-title {
+  margin-bottom: 2rem;
+}
 
 .backthis-pitch__adventure-container {
   display: flex;
@@ -869,12 +957,37 @@ html {
   }
 }
 
-/* ---------- Closing CTA ---------- */
-
-.backthis-pitch__cta {
-  min-height: 60vh;
-  justify-content: center;
+.backthis-pitch__donate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
 }
+
+.backthis-pitch__donate-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.backthis-pitch__section--light .backthis-pitch__donate-label {
+  color: rgba($charcoal, 0.65);
+}
+
+.backthis-pitch__section--dark .backthis-pitch__donate-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.backthis-pitch__donate-card {
+  max-width: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+/* ---------- Closing CTA ---------- */
 
 .backthis-pitch__cta-content {
   text-align: center;
@@ -885,7 +998,6 @@ html {
   margin: 0 0 2.5rem;
   font-family: 'Inter', sans-serif;
   font-size: 1.15rem;
-  color: $charcoal;
 }
 
 .backthis-pitch__cta-links {
@@ -902,11 +1014,18 @@ html {
   font-size: 1rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: $charcoal;
   text-decoration: none;
   padding-bottom: .25rem;
   border-bottom: 2px solid transparent;
   transition: border-color .3s ease-in-out, color .3s ease-in-out;
+}
+
+.backthis-pitch__section--light .backthis-pitch__cta-link {
+  color: $charcoal;
+}
+
+.backthis-pitch__section--dark .backthis-pitch__cta-link {
+  color: $white;
 }
 
 .backthis-pitch__cta-link:hover {
@@ -932,8 +1051,14 @@ html {
   font-size: .9rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: $charcoal;
-  opacity: .75;
+}
+
+.backthis-pitch__section--light .backthis-pitch__cta-embed-title {
+  color: rgba($charcoal, 0.65);
+}
+
+.backthis-pitch__section--dark .backthis-pitch__cta-embed-title {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ---------- Responsive ---------- */
@@ -951,6 +1076,10 @@ html {
     flex: 0 0 auto;
     width: 100%;
     max-width: 300px;
+  }
+
+  .backthis-pitch__adventure-image {
+    order: -1;
   }
 
   .backthis-pitch__about-text .backthis-pitch__kicker,
