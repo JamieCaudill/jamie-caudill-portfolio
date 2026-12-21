@@ -70,6 +70,45 @@ const fundingCategories = [
   },
 ]
 
+const rewardTiers = [
+  {
+    amount: "$25",
+    tier: "Supporter",
+    perks: "Name on the film's online Film Supporters Wall.",
+    availability: "Unlimited",
+  },
+  {
+    amount: "$100",
+    tier: "Van Crew",
+    perks: "Private streaming link after the festival premiere; signed postcard from New Zealand.",
+    availability: "Unlimited",
+  },
+  {
+    amount: "$500",
+    tier: "Guardian",
+    perks: "Everything above; personal video thank-you from Jamie; invitation to a private virtual screening and live Q&A with Jamie.",
+    availability: "Unlimited",
+  },
+  {
+    amount: "$1,000",
+    tier: "Producer's Circle",
+    perks: "Everything above; Special Thanks credit in the film; signed limited-edition 8x10 expedition photograph.",
+    availability: "10 available",
+  },
+  {
+    amount: "$2,500",
+    tier: "Associate Producer",
+    perks: "Everything above; Associate Producer credit in the film; personal 1:1 video call with Jamie; exclusive behind-the-scenes photo collection.",
+    availability: "3 available",
+  },
+  {
+    amount: "$5,000",
+    tier: "Executive Producer",
+    perks: "Everything above; Executive Producer credit in the film; framed, signed limited-edition expedition photograph; special acknowledgment on the film's website and campaign page.",
+    availability: "1 available",
+  },
+]
+
 const BackThisPitch = () => {
   const [isMuted, setIsMuted] = useState(true);
   const [isHeroVideoPlaying, setIsHeroVideoPlaying] = useState(false);
@@ -135,10 +174,7 @@ const BackThisPitch = () => {
         </nav>
         <div className="backthis-pitch__header-actions">
           <a className="backthis-pitch__header-cta" href="#backthis-pitch-join">Join the Email List</a>
-          <form className="backthis-pitch__donate-form--header" action="https://www.paypal.com/donate" method="post" target="_top">
-            <input type="hidden" name="campaign_id" value="9XZJPF6JWSVYS" />
-            <button type="submit" className="backthis-pitch__donate-btn backthis-pitch__donate-btn--header">Donate</button>
-          </form>
+          <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--header" href="#backthis-pitch-ask">Donate</a>
         </div>
       </header>
 
@@ -163,10 +199,7 @@ const BackThisPitch = () => {
           <p className="backthis-pitch__hero-subtitle">
             Landing in Auckland and traveling by van the length of New Zealand, from the West Coast of the North Island through the South Island, {pitch.dates} — help me tell the story of the people fighting for our wilderness.
           </p>
-          <form className="backthis-pitch__donate-form--hero" action="https://www.paypal.com/donate" method="post" target="_top">
-            <input type="hidden" name="campaign_id" value="9XZJPF6JWSVYS" />
-            <button type="submit" className="backthis-pitch__donate-btn backthis-pitch__donate-btn--hero">Donate Now</button>
-          </form>
+          <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--hero" href="#backthis-pitch-ask">Donate Now</a>
         </div>
       </div>
 
@@ -414,6 +447,26 @@ const BackThisPitch = () => {
             scrolling="no"
           ></iframe>
         </div>
+
+        <h3 className="backthis-pitch__animate backthis-pitch__title backthis-pitch__rewards-title">Reward Tiers</h3>
+
+        <div className="backthis-pitch__rewards">
+          {rewardTiers.map((reward) => (
+            <div className="backthis-pitch__animate backthis-pitch__reward-card" key={reward.tier}>
+              <div className="backthis-pitch__reward-card-header">
+                <span className="backthis-pitch__reward-amount">{reward.amount}</span>
+                <span className="backthis-pitch__reward-tier">{reward.tier}</span>
+              </div>
+              <p className="backthis-pitch__reward-perks">{reward.perks}</p>
+              <span className="backthis-pitch__reward-availability">{reward.availability}</span>
+            </div>
+          ))}
+        </div>
+
+        <p className="backthis-pitch__animate backthis-pitch__rewards-disclaimer">
+          All film-access rewards are delivered after the festival premiere. Production
+          credits recognize financial support and do not confer creative control or ownership.
+        </p>
       </div>
 
       <div className="backthis-pitch__section backthis-pitch__section--dark" id="backthis-pitch-join">

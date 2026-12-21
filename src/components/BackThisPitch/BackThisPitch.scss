@@ -108,6 +108,7 @@ html {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-decoration: none;
   color: $white;
   background-color: $coral;
   cursor: pointer;
@@ -116,6 +117,7 @@ html {
 }
 
 .backthis-pitch__donate-btn:hover {
+  color: $white;
   background-color: #a84f32;
 }
 
@@ -125,6 +127,7 @@ html {
 }
 
 .backthis-pitch__donate-btn--hero {
+  margin-top: 2rem;
   padding: .9rem 2.25rem;
   font-size: 1rem;
 }
@@ -311,10 +314,6 @@ html {
   font-size: 1.15rem;
   line-height: 1.5;
   opacity: .95;
-}
-
-.backthis-pitch__donate-form--hero {
-  margin-top: 2rem;
 }
 
 /* ---------- Watch the Pitch ---------- */
@@ -973,6 +972,107 @@ html {
   p {
     color: rgba(255, 255, 255, 0.9);
   }
+}
+
+.backthis-pitch__rewards-title {
+  font-size: 2.1rem;
+  margin-top: 2.5rem;
+}
+
+.backthis-pitch__rewards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.backthis-pitch__reward-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1.75rem;
+  border-radius: 4px;
+}
+
+.backthis-pitch__section--light .backthis-pitch__reward-card {
+  background-color: rgba($charcoal, 0.04);
+  border: 1px solid rgba($charcoal, 0.12);
+}
+
+.backthis-pitch__section--dark .backthis-pitch__reward-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.backthis-pitch__reward-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.backthis-pitch__reward-amount {
+  font-family: 'Anton', 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.backthis-pitch__reward-tier {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.backthis-pitch__section--light .backthis-pitch__reward-tier {
+  color: rgba($charcoal, 0.65);
+}
+
+.backthis-pitch__section--dark .backthis-pitch__reward-tier {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.backthis-pitch__reward-perks {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.backthis-pitch__section--light .backthis-pitch__reward-perks {
+  color: rgba($charcoal, 0.75);
+}
+
+.backthis-pitch__section--dark .backthis-pitch__reward-perks {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.backthis-pitch__reward-availability {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $blue;
+}
+
+.backthis-pitch__rewards-disclaimer {
+  max-width: 760px;
+  margin: 1.5rem 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: .85rem;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.backthis-pitch__section--light .backthis-pitch__rewards-disclaimer {
+  color: rgba($charcoal, 0.55);
+}
+
+.backthis-pitch__section--dark .backthis-pitch__rewards-disclaimer {
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .backthis-pitch__donate {
