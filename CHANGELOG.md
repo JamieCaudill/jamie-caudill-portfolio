@@ -1,5 +1,81 @@
 # Changelog
 
+## 2026-12-24
+
+### Fixed mobile donate-card clipping, made Donate buttons jump straight to it, and hid placeholder defender cards on mobile
+
+The embedded PayPal "giving campaign" iframe on `/thedefenders` had a fixed
+`height="400"` HTML attribute. CSS already shrank its *width* responsively
+(`max-width: 100%`), but the height never grew to match on narrow viewports,
+and `scrolling="no"` meant any content that didn't fit was silently clipped
+instead of scrollable. Gave it more room on mobile and a scrollable fallback:
+
+`src/components/BackThisPitch/BackThisPitch.js:449`
+```jsx
+<iframe
+  className="backthis-pitch__donate-card"
+  src="https://www.paypal.com/giving/campaigns?campaign_id=9XZJPF6JWSVYS"
+  title="PayPal donate campaign card"
+  frameBorder="0"
+  width="382"
+  height="400"
+  scrolling="auto"
+></iframe>
+```
+
+`src/components/BackThisPitch/BackThisPitch.scss:1235-1237`
+```scss
+.backthis-pitch__donate-card {
+  height: 480px;
+}
+```
+
+The "Donate" (header) and "Donate Now" (hero) buttons linked to
+`#backthis-pitch-ask`, the top of the whole campaign section — on mobile that
+left the visitor scrolled to the funding-category cards, with the actual
+PayPal box another screen or two further down. Gave the donate box its own id
+and pointed both buttons at it directly, plus `scroll-padding-top` so the
+fixed header doesn't cover it on arrival:
+
+`src/components/BackThisPitch/BackThisPitch.js:177,202,443`
+```jsx
+<a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--header" href="#backthis-pitch-donate">Donate</a>
+...
+<a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--hero" href="#backthis-pitch-donate">Donate Now</a>
+...
+<div className="backthis-pitch__animate backthis-pitch__donate" id="backthis-pitch-donate">
+```
+
+`src/components/BackThisPitch/BackThisPitch.scss:14-17`
+```scss
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+```
+
+Also hid the three "Coming Soon!" placeholder cards in "Meet the Defenders"
+on mobile, so the grid there only shows Phil and Kayla's real cards until the
+rest are lined up:
+
+`src/components/BackThisPitch/BackThisPitch.js:272-278`
+```jsx
+{defenders.map((defender, index) => (
+  <div
+    className={`backthis-pitch__animate backthis-pitch__defender-card${
+      defender.name === 'Coming Soon!' ? ' backthis-pitch__defender-card--placeholder' : ''
+    }`}
+    key={index}
+  >
+```
+
+`src/components/BackThisPitch/BackThisPitch.scss:1239-1241`
+```scss
+.backthis-pitch__defender-card--placeholder {
+  display: none;
+}
+```
+
 ## 2026-12-10
 
 ### Added a fixed header and a Substack signup widget to /thedefenders

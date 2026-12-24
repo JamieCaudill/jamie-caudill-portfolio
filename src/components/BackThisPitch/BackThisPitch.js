@@ -174,7 +174,7 @@ const BackThisPitch = () => {
         </nav>
         <div className="backthis-pitch__header-actions">
           <a className="backthis-pitch__header-cta" href="#backthis-pitch-join">Join the Email List</a>
-          <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--header" href="#backthis-pitch-ask">Donate</a>
+          <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--header" href="#backthis-pitch-donate">Donate</a>
         </div>
       </header>
 
@@ -199,7 +199,7 @@ const BackThisPitch = () => {
           <p className="backthis-pitch__hero-subtitle">
             Landing in Auckland and traveling by van the length of New Zealand, from the West Coast of the North Island through the South Island, {pitch.dates} — help me tell the story of the people fighting for our wilderness.
           </p>
-          <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--hero" href="#backthis-pitch-ask">Donate Now</a>
+          <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--hero" href="#backthis-pitch-donate">Donate Now</a>
         </div>
       </div>
 
@@ -270,7 +270,12 @@ const BackThisPitch = () => {
 
         <div className="backthis-pitch__defenders-grid">
           {defenders.map((defender, index) => (
-            <div className="backthis-pitch__animate backthis-pitch__defender-card" key={index}>
+            <div
+              className={`backthis-pitch__animate backthis-pitch__defender-card${
+                defender.name === 'Coming Soon!' ? ' backthis-pitch__defender-card--placeholder' : ''
+              }`}
+              key={index}
+            >
               <div className="backthis-pitch__defender-photo-wrap">
                 <img className="backthis-pitch__defender-photo" src={defender.photo} alt={defender.name} />
                 {defender.hoverPhoto && (
@@ -435,7 +440,7 @@ const BackThisPitch = () => {
           ))}
         </div>
 
-        <div className="backthis-pitch__animate backthis-pitch__donate">
+        <div className="backthis-pitch__animate backthis-pitch__donate" id="backthis-pitch-donate">
           <p className="backthis-pitch__donate-label">Donate via PayPal</p>
           <iframe
             className="backthis-pitch__donate-card"
@@ -444,7 +449,7 @@ const BackThisPitch = () => {
             frameBorder="0"
             width="382"
             height="400"
-            scrolling="no"
+            scrolling="auto"
           ></iframe>
         </div>
 

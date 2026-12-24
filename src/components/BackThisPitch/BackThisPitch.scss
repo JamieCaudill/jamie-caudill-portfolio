@@ -13,6 +13,7 @@ $coral: #CB603E;
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 .backthis-pitch {
@@ -1229,6 +1230,14 @@ html {
   .backthis-pitch__audience-stat {
     width: 130px;
     height: 130px;
+  }
+
+  .backthis-pitch__donate-card {
+    height: 480px;
+  }
+
+  .backthis-pitch__defender-card--placeholder {
+    display: none;
   }
 
   .backthis-pitch__tone-tiles,
