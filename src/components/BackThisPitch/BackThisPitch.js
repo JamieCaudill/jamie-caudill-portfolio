@@ -288,6 +288,8 @@ const BackThisPitch = () => {
             </div>
           ))}
         </div>
+
+        <p className="backthis-pitch__defenders-more">More coming soon.</p>
       </div>
 
       <div className="backthis-pitch__section backthis-pitch__about backthis-pitch__section--dark" id="backthis-pitch-creator">

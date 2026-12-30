@@ -531,6 +531,18 @@ html {
   color: rgba($charcoal, 0.75);
 }
 
+.backthis-pitch__defenders-more {
+  display: none;
+  margin: 1.75rem 0 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba($charcoal, 0.55);
+}
+
 @media screen and (max-width: 900px) {
   .backthis-pitch__defenders-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1238,6 +1250,10 @@ html {
 
   .backthis-pitch__defender-card--placeholder {
     display: none;
+  }
+
+  .backthis-pitch__defenders-more {
+    display: block;
   }
 
   .backthis-pitch__tone-tiles,
