@@ -14,8 +14,8 @@ const backThisPitch = {
   // "subtext" line (rendered in the title font) with a body paragraph.
   mission: {
     location: {
-      subtext: "New Zealand",
-      body: "Beginning in Auckland, I'll travel by van the length of New Zealand. Down the West Coast of the North Island and on through the South Island surfing, hiking, climbing, and playing outside while connecting with and volunteering for grassroots nonprofits fighting to protect the wilderness. I'll interview the people involved and film the surf, the nature, and the quiet work it takes to give those places a voice.",
+      subtext: "Aotearoa New Zealand",
+      body: "Beginning in Auckland, I'll travel by van the length of Aotearoa New Zealand. Down the West Coast of the North Island and on through the South Island surfing, hiking, climbing, and playing outside while connecting with and volunteering for grassroots nonprofits fighting to protect the wilderness. I'll interview the people involved and film the surf, the nature, and the quiet work it takes to give those places a voice.",
     },
     vision: {
       subtext: "Recreation Driving Conservation",

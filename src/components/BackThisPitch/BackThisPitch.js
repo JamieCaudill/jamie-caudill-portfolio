@@ -80,7 +80,7 @@ const rewardTiers = [
   {
     amount: "$100",
     tier: "Van Crew",
-    perks: "Private streaming link after the festival premiere; signed postcard from New Zealand.",
+    perks: "Private streaming link after the festival premiere; signed postcard from Aotearoa New Zealand.",
     availability: "Unlimited",
   },
   {
@@ -197,7 +197,7 @@ const BackThisPitch = () => {
           <p className="backthis-pitch__hero-project">{pitch.projectName}</p>
           <h1 className="backthis-pitch__hero-title">Connecting the Places We Play with the People Who Protect Them</h1>
           <p className="backthis-pitch__hero-subtitle">
-            Landing in Auckland and traveling by van the length of New Zealand, from the West Coast of the North Island through the South Island, {pitch.dates} — help me tell the story of the people fighting for our wilderness.
+            Landing in Auckland and traveling by van the length of Aotearoa New Zealand, from the West Coast of the North Island through the South Island, {pitch.dates} — help me tell the story of the people fighting for our wilderness.
           </p>
           <a className="backthis-pitch__donate-btn backthis-pitch__donate-btn--hero" href="#backthis-pitch-donate">Donate Now</a>
         </div>
